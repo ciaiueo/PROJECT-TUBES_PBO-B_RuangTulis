@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.atkstore.controller.AdminDashboardController"
+            minWidth="0" minHeight="0">
+
+    <left>
+        <VBox styleClass="sidebar" spacing="8" minHeight="0">
+            <!-- Header Brand & User -->
+            <VBox spacing="2" style="-fx-padding: 0 4 4 4;" VBox.vgrow="NEVER">
+                <Label text="RuangTulis" styleClass="sidebar-brand"/>
+                <Label text="Your Everyday Stationery Needs" styleClass="sidebar-tagline" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="sidebar-user-box" spacing="2" VBox.vgrow="NEVER">
+                <Label fx:id="userNameLabel" text="Admin" styleClass="sidebar-user-name" wrapText="true"/>
+                <Label fx:id="userRoleLabel" text="Administrator" styleClass="sidebar-user-role"/>
+            </VBox>
+
+            <Separator style="-fx-opacity: 0.2;"/>
+
+            <!-- Area Menu Navigasi (Scrollable jika tinggi jendela diperkecil) -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll"
+                        VBox.vgrow="ALWAYS" minHeight="0">
+                <VBox spacing="4">
+                    <Button fx:id="navDashboard" text="Dashboard" styleClass="nav-button" onAction="#showHome"/>
+                    <Button fx:id="navBarang" text="Manajemen Barang" styleClass="nav-button" onAction="#showBarang"/>
+                    <Button fx:id="navStok" text="Manajemen Stok" styleClass="nav-button" onAction="#showStok"/>
+                    <Button fx:id="navPelanggan" text="Data Pelanggan" styleClass="nav-button" onAction="#showPelanggan"/>
+                    <Button fx:id="navTransaksi" text="Data Transaksi" styleClass="nav-button" onAction="#showTransaksi"/>
+                    <Button fx:id="navVerifikasi" text="Verifikasi Pembayaran" styleClass="nav-button" onAction="#showVerifikasi"/>
+                    <Button fx:id="navLaporan" text="Laporan Penjualan" styleClass="nav-button" onAction="#showLaporan"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Area Logout (Selalu terlihat tetap di paling bawah sidebar) -->
+            <VBox spacing="6" VBox.vgrow="NEVER" minHeight="-Infinity">
+                <Separator style="-fx-opacity: 0.2;"/>
+                <Button text="Logout" styleClass="nav-logout" minHeight="-Infinity" onAction="#handleLogout"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED"
+                    styleClass="clean-scroll" minWidth="0" minHeight="0">
+            <StackPane fx:id="contentPane" styleClass="content-area" minWidth="0" minHeight="0"/>
+        </ScrollPane>
+    </center>
+</BorderPane>
