@@ -87,7 +87,7 @@ public class KatalogController {
         StackPane imgBox = new StackPane();
         imgBox.setPrefHeight(105);
         imgBox.setStyle("-fx-background-color: #F4F7FA; -fx-background-radius: 8;");
-        Image img = ImageUtil.loadImage(barang.getGambar());
+        Image img = ImageUtil.loadProductImage(barang.getGambar());
         if (img != null) {
             ImageView iv = new ImageView(img);
             iv.setFitWidth(160);

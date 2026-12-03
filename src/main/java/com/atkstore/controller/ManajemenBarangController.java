@@ -73,6 +73,8 @@ public class ManajemenBarangController {
             }
         });
 
+        gambarField.textProperty().addListener((obs, oldVal, newVal) -> updatePreview(newVal));
+
         loadData("");
     }
 
@@ -240,7 +242,10 @@ public class ManajemenBarangController {
     }
 
     private void updatePreview(String gambarPath) {
-        Image img = ImageUtil.loadImage(gambarPath);
+        boolean hasInput = gambarPath != null && !gambarPath.isBlank();
+        Image img = (hasInput || selectedBarang != null)
+                ? ImageUtil.loadProductImage(gambarPath)
+                : ImageUtil.loadImage(gambarPath);
         if (img != null) {
             previewImage.setImage(img);
             noImageLabel.setVisible(false);
