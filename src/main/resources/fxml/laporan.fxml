@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.ruangtulis.controller.LaporanController"
+    fitToWidth="true"
+    hbarPolicy="NEVER"
+    styleClass="halaman-admin">
+
+    <content>
+        <AnchorPane
+            prefWidth="680"
+            styleClass="halaman-admin">
+
+            <children>
+                <VBox
+                    spacing="15"
+                    AnchorPane.topAnchor="15"
+                    AnchorPane.bottomAnchor="15"
+                    AnchorPane.leftAnchor="15"
+                    AnchorPane.rightAnchor="15">
+
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <!-- Header -->
+                    <VBox spacing="5">
+                        <Label
+                            text="Laporan Penjualan"
+                            styleClass="judul-dashboard"/>
+
+                        <Label
+                            text="Pantau ringkasan dan hasil penjualan RuangTulis."
+                            wrapText="true"
+                            styleClass="deskripsi-login"/>
+                    </VBox>
+
+                    <!-- Ringkasan Penjualan -->
+                    <GridPane
+                        hgap="10"
+                        vgap="10">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <VBox
+                            GridPane.columnIndex="0"
+                            GridPane.rowIndex="0"
+                            GridPane.hgrow="ALWAYS"
+                            spacing="6"
+                            styleClass="statistik-card">
+
+                            <Label text="Total Pendapatan" styleClass="label-input"/>
+                            <Label fx:id="pendapatanLabel" text="Rp0" styleClass="nilai-statistik"/>
+                        </VBox>
+
+                        <VBox
+                            GridPane.columnIndex="1"
+                            GridPane.rowIndex="0"
+                            GridPane.hgrow="ALWAYS"
+                            spacing="6"
+                            styleClass="statistik-card">
+
+                            <Label text="Jumlah Transaksi" styleClass="label-input"/>
+                            <Label fx:id="transaksiLabel" text="0" styleClass="nilai-statistik"/>
+                        </VBox>
+
+                        <VBox
+                            GridPane.columnIndex="0"
+                            GridPane.rowIndex="1"
+                            GridPane.hgrow="ALWAYS"
+                            spacing="6"
+                            styleClass="statistik-card">
+
+                            <Label text="Jumlah Pelanggan" styleClass="label-input"/>
+                            <Label fx:id="pelangganLabel" text="0" styleClass="nilai-statistik"/>
+                        </VBox>
+
+                        <VBox
+                            GridPane.columnIndex="1"
+                            GridPane.rowIndex="1"
+                            GridPane.hgrow="ALWAYS"
+                            spacing="6"
+                            styleClass="statistik-card">
+
+                            <Label text="Jumlah Barang" styleClass="label-input"/>
+                            <Label fx:id="barangLabel" text="0" styleClass="nilai-statistik"/>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Barang Terlaris -->
+                    <VBox
+                        spacing="10"
+                        styleClass="panel-konten">
+
+                        <Label
+                            text="5 Barang Terlaris"
+                            styleClass="judul-section"/>
+
+                        <TableView
+                            fx:id="tabelTerlaris"
+                            prefHeight="150"
+                            minHeight="120">
+
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+
+                            <columns>
+                                <TableColumn
+                                    fx:id="kolomNamaBarang"
+                                    text="Nama Barang"
+                                    prefWidth="280"/>
+
+                                <TableColumn
+                                    fx:id="kolomJumlahTerjual"
+                                    text="Jumlah Terjual"
+                                    prefWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Filter Periode -->
+                    <VBox
+                        spacing="10"
+                        styleClass="panel-konten">
+
+                        <Label
+                            text="Laporan Berdasarkan Periode"
+                            styleClass="judul-section"/>
+
+                        <HBox spacing="10">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Tanggal Awal" styleClass="label-input"/>
+                                <DatePicker
+                                    fx:id="tanggalAwalPicker"
+                                    promptText="Tanggal awal"
+                                    maxWidth="Infinity"/>
+                            </VBox>
+
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Tanggal Akhir" styleClass="label-input"/>
+                                <DatePicker
+                                    fx:id="tanggalAkhirPicker"
+                                    promptText="Tanggal akhir"
+                                    maxWidth="Infinity"/>
+                            </VBox>
+                        </HBox>
+
+                        <Button
+                            text="Tampilkan Laporan"
+                            onAction="#handleCariLaporan"
+                            styleClass="tombol-utama"
+                            maxWidth="Infinity"
+                            prefHeight="42"/>
+
+                        <Label
+                            fx:id="pesanLabel"
+                            text=""
+                            wrapText="true"
+                            styleClass="pesan-label"/>
+                    </VBox>
+
+                    <!-- Tabel Laporan -->
+                    <VBox
+                        spacing="10"
+                        styleClass="panel-konten"
+                        VBox.vgrow="ALWAYS">
+
+                        <Label
+                            text="Hasil Laporan Penjualan"
+                            styleClass="judul-section"/>
+
+                        <TableView
+                            fx:id="tabelLaporan"
+                            prefHeight="190"
+                            minHeight="150"
+                            VBox.vgrow="ALWAYS">
+
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+
+                            <columns>
+                                <TableColumn fx:id="kolomTanggal" text="Tanggal" prefWidth="100"/>
+                                <TableColumn fx:id="kolomPelanggan" text="Pelanggan" prefWidth="125"/>
+                                <TableColumn fx:id="kolomMetode" text="Metode" prefWidth="85"/>
+                                <TableColumn fx:id="kolomTotal" text="Total" prefWidth="100"/>
+                                <TableColumn fx:id="kolomStatusPembayaran" text="Pembayaran" prefWidth="105"/>
+                                <TableColumn fx:id="kolomStatusTransaksi" text="Status" prefWidth="90"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+            </children>
+        </AnchorPane>
+    </content>
+</ScrollPane>

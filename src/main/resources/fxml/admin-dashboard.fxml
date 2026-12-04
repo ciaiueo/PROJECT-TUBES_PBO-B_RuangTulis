@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.ruangtulis.controller.AdminDashboardController"
+    fitToWidth="true"
+    hbarPolicy="NEVER"
+    styleClass="halaman-admin">
+
+    <content>
+        <AnchorPane
+            prefWidth="680"
+            styleClass="dashboard-root">
+
+            <children>
+
+                <VBox
+                    spacing="16"
+                    AnchorPane.topAnchor="12"
+                    AnchorPane.bottomAnchor="12"
+                    AnchorPane.leftAnchor="12"
+                    AnchorPane.rightAnchor="12">
+
+                    <padding>
+                        <Insets top="8" right="8" bottom="8" left="8"/>
+                    </padding>
+
+                    <!-- Header Dashboard -->
+                    <VBox spacing="4">
+                        <Label
+                            text="RuangTulis"
+                            styleClass="judul-aplikasi"/>
+
+                        <Label
+                            text="ADMIN DASHBOARD"
+                            styleClass="subjudul-aplikasi"/>
+                    </VBox>
+
+                    <!-- Sapaan Admin -->
+                    <HBox
+                        alignment="CENTER_LEFT"
+                        spacing="18"
+                        styleClass="welcome-card">
+
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label
+                                text="Selamat Datang,"
+                                styleClass="deskripsi-login"/>
+
+                            <Label
+                                fx:id="namaAdminLabel"
+                                text="Admin"
+                                styleClass="judul-dashboard"/>
+
+                            <Label
+                                text="Kelola toko alat tulis dengan mudah melalui RuangTulis."
+                                wrapText="true"
+                                styleClass="deskripsi-login"/>
+                        </VBox>
+
+                        <ImageView
+                            fx:id="bannerImageView"
+                            fitWidth="160"
+                            fitHeight="105"
+                            preserveRatio="true"
+                            smooth="true"/>
+                    </HBox>
+
+                    <!-- Judul Menu -->
+                    <VBox spacing="4">
+                        <Label
+                            text="Menu Pengelolaan"
+                            styleClass="judul-section"/>
+
+                        <Label
+                            text="Gunakan sidebar di sebelah kiri untuk memilih fitur."
+                            wrapText="true"
+                            styleClass="deskripsi-login"/>
+                    </VBox>
+
+                    <!-- Ringkasan menu -->
+                    <VBox spacing="10">
+
+                        <HBox
+                            alignment="CENTER_LEFT"
+                            spacing="15"
+                            styleClass="menu-card">
+
+                            <VBox spacing="4">
+                                <Label
+                                    text="Manajemen Barang"
+                                    styleClass="judul-menu"/>
+
+                                <Label
+                                    text="Kelola data barang dan stok toko."
+                                    wrapText="true"
+                                    styleClass="deskripsi-login"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignment="CENTER_LEFT"
+                            spacing="15"
+                            styleClass="menu-card">
+
+                            <VBox spacing="4">
+                                <Label
+                                    text="Data Pelanggan"
+                                    styleClass="judul-menu"/>
+
+                                <Label
+                                    text="Lihat informasi pelanggan yang terdaftar."
+                                    wrapText="true"
+                                    styleClass="deskripsi-login"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignment="CENTER_LEFT"
+                            spacing="15"
+                            styleClass="menu-card">
+
+                            <VBox spacing="4">
+                                <Label
+                                    text="Transaksi"
+                                    styleClass="judul-menu"/>
+
+                                <Label
+                                    text="Periksa dan verifikasi pembayaran pelanggan."
+                                    wrapText="true"
+                                    styleClass="deskripsi-login"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox
+                            alignment="CENTER_LEFT"
+                            spacing="15"
+                            styleClass="menu-card">
+
+                            <VBox spacing="4">
+                                <Label
+                                    text="Laporan Penjualan"
+                                    styleClass="judul-menu"/>
+
+                                <Label
+                                    text="Lihat ringkasan hasil penjualan toko."
+                                    wrapText="true"
+                                    styleClass="deskripsi-login"/>
+                            </VBox>
+                        </HBox>
+
+                    </VBox>
+
+                    <Label
+                        text="© RuangTulis - Sistem Informasi Penjualan ATK"
+                        styleClass="footer-login"
+                        maxWidth="Infinity"
+                        alignment="CENTER"/>
+
+                </VBox>
+
+            </children>
+        </AnchorPane>
+    </content>
+</ScrollPane>

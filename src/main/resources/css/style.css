@@ -1,0 +1,535 @@
+/* =========================================
+RUANGTULIS - STATIONERY STORE
+Tema: Soft Sage Green & Cream
+Ukuran tampilan: Tablet
+   ========================================= */
+
+/* =========================================
+1. WARNA DAN DASAR HALAMAN
+   ========================================= */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #F7F5EF;
+}
+
+.halaman-admin {
+    -fx-background-color: #F7F5EF;
+}
+
+.halaman-login {
+    -fx-background-color: #E8EEE5;
+}
+
+/* =========================================
+2. JUDUL DAN TEKS
+   ========================================= */
+
+.judul-dashboard {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #354B3D;
+}
+
+.judul-section {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #405A49;
+}
+
+.deskripsi-login {
+    -fx-font-size: 12px;
+    -fx-text-fill: #858B80;
+}
+
+.label-input {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #536454;
+}
+
+.nilai-statistik {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #52765D;
+}
+
+.pesan-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #52765D;
+    -fx-wrap-text: true;
+}
+
+/* =========================================
+3. CARD DAN PANEL
+   ========================================= */
+
+.welcome-card {
+    -fx-background-color: #E7EDE3;
+    -fx-background-radius: 16px;
+    -fx-padding: 20px;
+}
+
+.panel-konten {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15px;
+    -fx-padding: 18px;
+    -fx-border-color: #E9EAE3;
+    -fx-border-radius: 15px;
+}
+
+/* =========================================
+4. HALAMAN LOGIN
+   ========================================= */
+
+.login-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 20px;
+    -fx-padding: 30px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(55, 75, 58, 0.10),
+        18,
+        0.15,
+        0,
+        5
+    );
+}
+
+.judul-login {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #405B48;
+}
+
+.subjudul-login {
+    -fx-font-size: 12px;
+    -fx-text-fill: #92978D;
+}
+
+/* =========================================
+5. INPUT DAN COMBOBOX
+   ========================================= */
+
+.input-field {
+    -fx-background-color: #F8F9F6;
+    -fx-background-radius: 9px;
+    -fx-border-color: #DDE4D9;
+    -fx-border-radius: 9px;
+    -fx-padding: 10px;
+    -fx-text-fill: #455348;
+    -fx-prompt-text-fill: #A6ACA2;
+}
+
+.input-field:focused {
+    -fx-border-color: #86A48B;
+    -fx-background-color: #FFFFFF;
+}
+
+.text-field,
+.password-field {
+    -fx-background-radius: 9px;
+    -fx-border-radius: 9px;
+}
+
+.combo-box {
+    -fx-background-color: #F8F9F6;
+    -fx-border-color: #DDE4D9;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #455348;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+}
+
+/* =========================================
+6. TOMBOL UTAMA
+   ========================================= */
+
+.tombol-utama {
+    -fx-background-color: #58765F;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.tombol-utama:hover {
+    -fx-background-color: #45634D;
+}
+
+.tombol-utama:pressed {
+    -fx-background-color: #354F3D;
+}
+
+/* =========================================
+7. TOMBOL MENU
+   ========================================= */
+
+.tombol-menu {
+    -fx-background-color: #E8EEE5;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #49634E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.tombol-menu:hover {
+    -fx-background-color: #D8E4D5;
+}
+
+/* =========================================
+8. TOMBOL KEMBALI
+   ========================================= */
+
+.tombol-kembali {
+    -fx-background-color: #EDEFEA;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #687467;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.tombol-kembali:hover {
+    -fx-background-color: #DEE4DA;
+}
+
+/* =========================================
+9. TABEL DATA
+   ========================================= */
+
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E6EAE2;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E8EEE5;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #4D654F;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #586358;
+    -fx-font-size: 11px;
+    -fx-padding: 9px 6px;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #F0F1ED transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FAFBF8;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #DDE9DA;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #405B48;
+}
+
+/* =========================================
+10. LIST VIEW KATALOG
+   ========================================= */
+
+.list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E6EAE2;
+    -fx-border-radius: 10px;
+}
+
+.list-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #526253;
+    -fx-padding: 12px;
+}
+
+.list-cell:odd {
+    -fx-background-color: #FAFBF8;
+}
+
+.list-cell:selected {
+    -fx-background-color: #DDE9DA;
+    -fx-text-fill: #405B48;
+}
+
+/* =========================================
+11. SPINNER
+   ========================================= */
+
+.spinner {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDE4D9;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.spinner .text-field {
+    -fx-background-color: transparent;
+}
+
+/* =========================================
+12. DATE PICKER
+   ========================================= */
+
+.date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDE4D9;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+}
+
+/* =========================================
+13. SCROLL BAR
+   ========================================= */
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9px;
+}
+
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 9px;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #C5D2C1;
+    -fx-background-radius: 10px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #91A991;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+/* =========================================
+14. CHECKBOX
+   ========================================= */
+
+.check-box {
+    -fx-text-fill: #526253;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #B9C8B6;
+    -fx-border-radius: 4px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #58765F;
+}
+
+/* =========================================
+15. SEPARATOR
+   ========================================= */
+
+.separator .line {
+    -fx-border-color: #E8EBE5;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* ===== LAYOUT SIDEBAR RUANGTULIS ===== */
+
+.layout-utama {
+    -fx-background-color: #F7F7F0;
+}
+
+.sidebar {
+    -fx-background-color: #526B55;
+    -fx-padding: 22 12 18 12;
+}
+
+.sidebar-header {
+    -fx-padding: 5 5 10 5;
+}
+
+.sidebar-logo {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.sidebar-role {
+    -fx-font-size: 10px;
+    -fx-text-fill: #DCE8D9;
+}
+
+.sidebar-section {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DCE8D9;
+    -fx-padding: 5 5 2 5;
+}
+
+.sidebar .separator .line {
+    -fx-border-color: #789078;
+}
+
+.sidebar-menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 9 10 9;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.sidebar-menu-button:hover {
+    -fx-background-color: #718A73;
+}
+
+.sidebar-menu-button.aktif {
+    -fx-background-color: #829982;
+    -fx-font-weight: bold;
+}
+
+.sidebar-logout {
+    -fx-background-color: #E8EDE4;
+    -fx-text-fill: #526B55;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.sidebar-logout:hover {
+    -fx-background-color: white;
+}
+
+.area-konten {
+    -fx-background-color: #F7F7F0;
+    -fx-padding: 12;
+}
+
+.scroll-pane {
+    -fx-background-color: #F7F5EF;
+    -fx-background: #F7F5EF;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #F7F5EF;
+}
+
+.pesan-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B24C44;
+    -fx-wrap-text: true;
+}
+
+/* =========================================
+16. KOMPONEN TAMBAHAN (DASHBOARD, HAPUS, KARTU)
+   ========================================= */
+
+.dashboard-root {
+    -fx-background-color: #F7F5EF;
+}
+
+.judul-aplikasi {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #354B3D;
+}
+
+.subjudul-aplikasi {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6D8271;
+    -fx-letter-spacing: 1px;
+}
+
+.menu-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14px;
+    -fx-padding: 15px 18px;
+    -fx-border-color: #E6EAE2;
+    -fx-border-radius: 14px;
+}
+
+.judul-menu {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3D5645;
+}
+
+.footer-login {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8E958A;
+    -fx-padding: 6px 0 0 0;
+}
+
+.statistik-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14px;
+    -fx-padding: 16px;
+    -fx-border-color: #E6EAE2;
+    -fx-border-radius: 14px;
+}
+
+.total-card {
+    -fx-background-color: #E7EDE3;
+    -fx-background-radius: 14px;
+    -fx-padding: 16px 18px;
+    -fx-border-color: #D2DFCE;
+    -fx-border-radius: 14px;
+}
+
+.tombol-hapus {
+    -fx-background-color: #C95E55;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.tombol-hapus:hover {
+    -fx-background-color: #B24C44;
+}
+
+.tombol-hapus:pressed {
+    -fx-background-color: #963B34;
+}

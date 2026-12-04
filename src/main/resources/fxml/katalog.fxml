@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.ruangtulis.controller.KatalogController"
+    fitToWidth="true"
+    hbarPolicy="NEVER"
+    styleClass="halaman-admin">
+
+    <content>
+        <AnchorPane
+            prefWidth="680"
+            styleClass="halaman-admin">
+
+            <children>
+                <VBox
+                    spacing="18"
+                    AnchorPane.topAnchor="15"
+                    AnchorPane.bottomAnchor="15"
+                    AnchorPane.leftAnchor="15"
+                    AnchorPane.rightAnchor="15">
+
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <!-- Header -->
+                    <VBox spacing="5">
+                        <Label
+                            text="Katalog Barang"
+                            styleClass="judul-dashboard"/>
+
+                        <Label
+                            text="Temukan alat tulis yang kamu butuhkan."
+                            wrapText="true"
+                            styleClass="deskripsi-login"/>
+                    </VBox>
+
+                    <!-- Daftar Barang -->
+                    <VBox
+                        spacing="10"
+                        styleClass="panel-konten"
+                        VBox.vgrow="ALWAYS">
+
+                        <Label
+                            text="Pilihan Barang"
+                            styleClass="judul-section"/>
+
+                        <ListView
+                            fx:id="daftarBarangView"
+                            prefHeight="300"
+                            minHeight="220"
+                            VBox.vgrow="ALWAYS"/>
+                    </VBox>
+
+                    <!-- Detail Barang -->
+                    <VBox
+                        spacing="12"
+                        styleClass="panel-konten">
+
+                        <Label
+                            text="Detail Barang"
+                            styleClass="judul-section"/>
+
+                        <HBox spacing="16" alignment="CENTER_LEFT">
+                            <StackPane
+                                prefWidth="120"
+                                prefHeight="120"
+                                minWidth="120"
+                                minHeight="120"
+                                style="-fx-background-color: #F4F5F0; -fx-background-radius: 12; -fx-border-color: #E2E6DC; -fx-border-radius: 12;">
+                                <Label
+                                    fx:id="gambarPlaceholderLabel"
+                                    text="Pilih Barang"
+                                    wrapText="true"
+                                    styleClass="deskripsi-login"/>
+                                <ImageView
+                                    fx:id="gambarBarangView"
+                                    fitWidth="112"
+                                    fitHeight="112"
+                                    preserveRatio="true"
+                                    smooth="true"/>
+                            </StackPane>
+
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <VBox spacing="5">
+                                    <Label
+                                        text="Nama Barang"
+                                        styleClass="label-input"/>
+
+                                    <Label
+                                        fx:id="namaBarangLabel"
+                                        text="Pilih barang dari katalog"
+                                        wrapText="true"
+                                        styleClass="judul-menu"/>
+                                </VBox>
+
+                                <HBox spacing="12">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label
+                                            text="Harga"
+                                            styleClass="label-input"/>
+
+                                        <Label
+                                            fx:id="hargaBarangLabel"
+                                            text="Rp0"
+                                            styleClass="nilai-statistik"/>
+                                    </VBox>
+
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label
+                                            text="Stok Tersedia"
+                                            styleClass="label-input"/>
+
+                                        <Label
+                                            fx:id="stokBarangLabel"
+                                            text="0"
+                                            styleClass="nilai-statistik"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="5">
+                            <Label
+                                text="Jumlah Pembelian"
+                                styleClass="label-input"/>
+
+                            <Spinner
+                                fx:id="jumlahSpinner"
+                                prefWidth="150"
+                                editable="true"/>
+                        </VBox>
+
+                        <Label
+                            fx:id="pesanLabel"
+                            text=""
+                            wrapText="true"
+                            styleClass="pesan-label"/>
+
+                        <Button
+                            text="Tambah ke Keranjang"
+                            onAction="#handleTambahKeranjang"
+                            prefHeight="45"
+                            maxWidth="Infinity"
+                            styleClass="tombol-utama"/>
+                    </VBox>
+
+                </VBox>
+            </children>
+        </AnchorPane>
+    </content>
+</ScrollPane>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.ruangtulis.controller.LoginController"
+    prefWidth="900"
+    prefHeight="700"
+    styleClass="halaman-login">
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <children>
+
+        <VBox
+            alignment="CENTER"
+            spacing="14"
+            maxWidth="400"
+            maxHeight="-Infinity"
+            styleClass="login-card">
+
+            <padding>
+                <Insets top="34" right="36" bottom="34" left="36"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="3">
+                <Label
+                    text="RuangTulis"
+                    styleClass="judul-aplikasi"/>
+
+                <Label
+                    text="Stationery &amp; Supplies"
+                    styleClass="subjudul-aplikasi"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="4">
+                <Label
+                    text="Selamat Datang!"
+                    styleClass="judul-login"/>
+
+                <Label
+                    text="Silakan masuk untuk melanjutkan"
+                    styleClass="deskripsi-login"/>
+            </VBox>
+
+            <VBox spacing="6" maxWidth="Infinity">
+                <Label text="Username" styleClass="label-input"/>
+
+                <TextField
+                    fx:id="usernameField"
+                    promptText="Masukkan username"
+                    onAction="#handleLogin"
+                    prefHeight="42"
+                    styleClass="input-field"/>
+            </VBox>
+
+            <VBox spacing="6" maxWidth="Infinity">
+                <Label text="Password" styleClass="label-input"/>
+
+                <PasswordField
+                    fx:id="passwordField"
+                    promptText="Masukkan password"
+                    onAction="#handleLogin"
+                    prefHeight="42"
+                    styleClass="input-field"/>
+            </VBox>
+
+            <Label
+                fx:id="pesanLabel"
+                text=""
+                wrapText="true"
+                maxWidth="Infinity"
+                alignment="CENTER"
+                styleClass="pesan-error"/>
+
+            <Button
+                text="Masuk"
+                onAction="#handleLogin"
+                maxWidth="Infinity"
+                prefHeight="44"
+                styleClass="tombol-utama"/>
+
+            <Label
+                text="RuangTulis - Teman Belanja Alat Tulis"
+                styleClass="footer-login"/>
+
+        </VBox>
+
+    </children>
+</StackPane>
